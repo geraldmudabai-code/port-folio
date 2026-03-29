@@ -1,17 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Port-folio</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfolio — Web developer, designer, and problem solver creating responsive user-friendly websites." />
+    <title>Portfolio — Web Developer</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <section class="header">
-        <div>
-            <h1>I am a Web Developer, a Designer, and a Problem Solver.</h1>
-            <p>I create responsive and user-friendly websites.</p>
-            <a href="#projects">View My Work</a>                       
+  <!-- Welcome splash screen -->
+  <div class="welcome-overlay" id="welcome-overlay">
+    <div class="welcome-bg-elements">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="welcome-content">
+      <div class="welcome-icon">✨</div>
+      <h1 class="welcome-title">Welcome</h1>
+      <p class="welcome-subtitle">I'm a creative web developer &amp; designer</p>
+      
+      <div class="welcome-features">
+        <div class="feature">
+          <span class="feature-icon">💻</span>
+          <span class="feature-text">Web Development</span>
         </div>
-    </section>
+        <div class="feature">
+          <span class="feature-icon">🎨</span>
+          <span class="feature-text">UI/UX Design</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">⚡</span>
+          <span class="feature-text">High Performance</span>
+        </div>
+      </div>
+      
+      <button class="welcome-cta" id="welcome-btn" aria-label="Enter portfolio">Enter Portfolio</button>
+      <p class="welcome-hint">or press <kbd>Enter</kbd></p>
+    </div>
+  </div>
+
+  <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#">MyPortfolio</a>
+            <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+            <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <h1 id="hero-title">I build accessible, responsive websites.</h1>
+                    <p class="lead">I'm a web developer and designer who turns ideas into polished digital products.</p>
+                    <p>
+                        <a class="btn-primary" href="#projects">View My Work</a>
+                        <a class="btn-outline" href="#contact">Get in touch</a>
+                    </p>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="visual-card">&lt;code /&gt;</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="container">
+                <h2>About me</h2>
+                <p>I specialize in building modern, performant web experiences and have a passion for clean design and great UX. I work with HTML, CSS, JavaScript and modern frameworks.</p>
+            </div>
+        </section>
+
+        <section class="projects" id="projects">
+            <div class="container">
+                <h2>Selected projects</h2>
+                <div class="projects-grid">
+                    <article class="project-card">
+                        <div class="thumb" style="background: linear-gradient(135deg,#7b61ff,#2ad2ff);">Project 1</div>
+                        <div class="project-body">
+                            <h3>Responsive Landing</h3>
+                            <p>A fast, responsive marketing site with smooth interactions and accessible markup.</p>
+                            <p><a class="link" href="#">View case study</a></p>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="thumb" style="background: linear-gradient(135deg,#ff7ab6,#ffd76b);">📊 Task Board</div>
+                        <div class="project-body">
+                            <h3>Task Management App</h3>
+                            <p>Full-featured SPA with drag-drop, local storage persistence, filtering, and a clean Kanban layout built with vanilla JS.</p>
+                            <p><a class="link" href="https://github.com" target="_blank" rel="noopener">View repo</a></p>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="thumb" style="background: linear-gradient(135deg,#68e27b,#3bb4ff);">🛍️ Shop UI</div>
+                        <div class="project-body">
+                            <h3>E-commerce Component Library</h3>
+                            <p>Reusable component system with product cards, cart, checkout, and accessible form controls. Fully responsive and tested.</p>
+                            <p><a class="link" href="https://github.com" target="_blank" rel="noopener">Live demo</a></p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills" id="skills">
+            <div class="container">
+                <h2>Skills</h2>
+                <ul class="skill-list">
+                    <li>HTML &amp; Semantic Markup</li>
+                    <li>Modern CSS (Flexbox, Grid, Responsive)</li>
+                    <li>JavaScript (ES6+)</li>
+                    <li>Accessibility (a11y) &amp; Performance</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2>Contact</h2>
+                <p>If you'd like to work together or have a question, send a message:</p>
+                <form id="contact-form" class="contact-form" aria-label="Contact form">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" required />
+
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required />
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+
+                    <button class="btn-primary" type="submit">Send message</button>
+                    <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year"></span> MyPortfolio. Built with care.</p>
+            <p class="socials">
+                <a href="#" aria-label="GitHub">GitHub</a>
+                <a href="#" aria-label="LinkedIn">LinkedIn</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
 </body>
 </html>
